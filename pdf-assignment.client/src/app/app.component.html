@@ -1,15 +1,90 @@
-﻿<div class="max-w-lg mx-auto mt-10">
-    <form (submit)="generateOfferLetter()">
-      <div class="mb-4">
-        <label class="block text-sm font-bold text-gray-700">Candidate Name</label>
-        <input [(ngModel)]="jobOffer.candidateName" name="candidateName" type="text" class="w-full px-3 py-2 border rounded-md" required>
+<div class="container my-5">
+  <div class="row g-4">
+    <!-- Left Side Form -->
+    <div class="col-md-6">
+      <!-- Recipient Details -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-header fw-bold bg-light">Recipient Details</div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" [(ngModel)]="offer.candidateName" class="form-control" placeholder="Enter full name" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" [(ngModel)]="offer.emailaddress" class="form-control" placeholder="example@email.com" />
+          </div>
+        </div>
       </div>
-      <div class="mb-4">
-        <label class="block text-sm font-bold text-gray-700">Position Title</label>
-        <input [(ngModel)]="jobOffer.positionTitle" name="positionTitle" type="text" class="w-full px-3 py-2 border rounded-md" required>
+
+      <!-- Job Offer -->
+      <div class="card shadow-sm">
+        <div class="card-header fw-bold bg-light">Job Offer</div>
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label">Position Title</label>
+            <input type="text" [(ngModel)]="offer.positionTitle" class="form-control" placeholder="Software Developer" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Company Name</label>
+            <input type="text" [(ngModel)]="offer.companyName" class="form-control" placeholder="Company Name" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Start Date</label>
+            <input type="date" [(ngModel)]="offer.startDate" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Salary</label>
+            <input type="text" [(ngModel)]="offer.salary" class="form-control" placeholder="$5000/month" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input type="text" [(ngModel)]="offer.location" class="form-control" placeholder="Remote / Office / Hybrid" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Schedule</label>
+            <input type="text" [(ngModel)]="offer.schedule" class="form-control" placeholder="Full-time" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Deadline</label>
+            <input type="date" [(ngModel)]="offer.AcceptanceDeadLine" class="form-control" />
+          </div>
+        </div>
+        <div class="card-footer text-end bg-white">
+          <button class="btn btn-success" (click)="generateOfferLetter()">📥 Download PDF</button>
+        </div>
       </div>
-      <!-- Add more fields for Salary, Location, etc. -->
-      <button type="submit" class="w-full bg-blue-500 text-white py-2 rounded-md">Generate Offer Letter</button>
-    </form>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card shadow-sm border-primary">
+        <div class="card-body preview-letter">
+          <h5 class="text-primary mb-4">Offer Letter Preview</h5>
+          <p>
+            Hi <strong>{{ offer.candidateName || '[Candidate Name]' }}</strong>,
+          </p>
+          <p>
+            We’re excited to offer you the
+            <strong>{{ offer.positionTitle || '[Position Title]' }}</strong> role at
+            <strong>{{ offer.companyName || '[Company Name]' }}</strong>.
+          </p>
+          <p>
+            <strong>Start Date:</strong> {{ offer.startDate || '[Start Date]' }} <br />
+            <strong>Salary:</strong> {{ offer.salary || '[Amount]' }} <br />
+            <strong>Location:</strong> {{ offer.location || '[Remote / Office / Hybrid]' }} <br />
+            <strong>Schedule:</strong> {{ offer.schedule || '[Full-time]' }} <br />
+          </p>
+          <p>
+            Please confirm your acceptance by replying to this email or signing the attached offer letter by
+            <strong>{{ offer.AcceptanceDeadLine || '[Deadline]' }}</strong>.
+          </p>
+          <p>We can’t wait to have you on the team!</p>
+          <p class="mt-4">
+            Best,<br />
+            <em>HR Team</em>
+          </p>
+        </div>
+      </div>
+    </div>
   </div>
-  
+</div>

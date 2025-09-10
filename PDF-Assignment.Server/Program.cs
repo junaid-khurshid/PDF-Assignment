@@ -1,3 +1,4 @@
+using System.Text;
 
 namespace PDF_Assignment.Server
 {
@@ -5,12 +6,15 @@ namespace PDF_Assignment.Server
     {
         public static void Main(string[] args)
         {
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
 
             builder.Services.AddControllers();
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
             builder.Services.AddOpenApi();
 
             builder.Services.AddCors(options =>
@@ -18,20 +22,17 @@ namespace PDF_Assignment.Server
                 options.AddPolicy("AllowAll", builder =>
                 {
                     builder.AllowAnyOrigin()
-                           .AllowAnyMethod()
-                           .AllowAnyHeader();
+                          .AllowAnyMethod()
+                          .AllowAnyHeader();
                 });
             });
 
-
             var app = builder.Build();
 
-            app.UseDefaultFiles();
-            app.MapStaticAssets();
-
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
+                app.UseSwagger();
+                app.UseSwaggerUI();
                 app.MapOpenApi();
             }
 

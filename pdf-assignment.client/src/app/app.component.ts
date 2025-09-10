@@ -1,13 +1,6 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import {PdfGenerationService} from '../service/pdfGeneration.service'
 
-interface WeatherForecast {
-  date: string;
-  temperatureC: number;
-  temperatureF: number;
-  summary: string;
-}
 
 @Component({
   selector: 'app-root',
@@ -15,7 +8,6 @@ interface WeatherForecast {
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
-  public forecasts: WeatherForecast[] = [];
 
   constructor(private pdfService: PdfGenerationService) {}
 
@@ -23,22 +15,28 @@ export class AppComponent implements OnInit {
     
   }
 
-  jobOffer = {
+  offer = {
     candidateName: '',
+    emailaddress : '',
     positionTitle: '',
     companyName: '',
     startDate: '',
     salary: '',
     location: '',
-    schedule: ''
+    schedule: '',
+    AcceptanceDeadLine: ''
   };
 
   generateOfferLetter() {
-    this.pdfService.generateOfferLetter(this.jobOffer).subscribe((response: Blob) => {
-      const fileURL = window.URL.createObjectURL(response);
-      window.open(fileURL);
+    this.pdfService.generateOfferLetter(this.offer).subscribe((blob: Blob) => {
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'OfferLetter.pdf';
+      a.click();
+      window.URL.revokeObjectURL(url);
+    }, error => {
+      console.error('Error downloading PDF:', error);
     });
   }
-
-  title = 'pdf-assignment.client';
 }

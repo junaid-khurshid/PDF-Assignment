@@ -1,14 +1,45 @@
-﻿:host {
-    max-width: 1280px;
-    padding: 2rem;
-    text-align: center;
+﻿.container {
+  max-width: 1200px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-th, td {
-    padding-left: 1rem;
-    padding-right: 1rem;
+.card {
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
 }
 
-table {
-    margin: 0 auto;
+.card-header {
+  font-size: 1.05rem;
+  background: #f8f9fa !important;
+}
+
+.form-label {
+  font-weight: 500;
+  color: #333;
+}
+
+.form-control {
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border: none;
+  border-radius: 6px;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.preview-letter {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+.preview-letter h5 {
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 8px;
 }
