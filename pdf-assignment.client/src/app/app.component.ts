@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
+import {PdfGenerationService} from '../service/pdfGeneration.service'
 
 interface WeatherForecast {
   date: string;
@@ -16,21 +17,27 @@ interface WeatherForecast {
 export class AppComponent implements OnInit {
   public forecasts: WeatherForecast[] = [];
 
-  constructor(private http: HttpClient) {}
+  constructor(private pdfService: PdfGenerationService) {}
 
   ngOnInit() {
-    this.getForecasts();
+    
   }
 
-  getForecasts() {
-    this.http.get<WeatherForecast[]>('/weatherforecast').subscribe(
-      (result) => {
-        this.forecasts = result;
-      },
-      (error) => {
-        console.error(error);
-      }
-    );
+  jobOffer = {
+    candidateName: '',
+    positionTitle: '',
+    companyName: '',
+    startDate: '',
+    salary: '',
+    location: '',
+    schedule: ''
+  };
+
+  generateOfferLetter() {
+    this.pdfService.generateOfferLetter(this.jobOffer).subscribe((response: Blob) => {
+      const fileURL = window.URL.createObjectURL(response);
+      window.open(fileURL);
+    });
   }
 
   title = 'pdf-assignment.client';
